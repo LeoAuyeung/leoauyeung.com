@@ -1,20 +1,18 @@
 ---
-import { nav, site, isExternal } from '../data/site';
+import { nav, isExternal } from '../data/site';
 
 interface Props {
-  /** Show the name on the left (used on inner pages). */
-  showName?: boolean;
   /** Match the wide photo layout. */
   wide?: boolean;
 }
-const { showName = false, wide = false } = Astro.props;
+const { wide = false } = Astro.props;
 const here = Astro.url.pathname.replace(/\/$/, '');
 ---
 
-<header class:list={['nav', 'wrap', { 'nav--named': showName, 'wrap--wide': wide }]}>
-  {showName && <a class="nav__name" href="/">{site.name}</a>}
+<header class:list={['nav', 'wrap', 'label', 'label--lower', { 'wrap--wide': wide }]}>
+  <a href="/" aria-current={here === '' ? 'page' : undefined}>home</a>
   <nav aria-label="Main">
-    <ul class="label label--lower">
+    <ul>
       {nav.map((item, i) => (
         <li>
           {i > 0 && <span class="sep" aria-hidden="true">·</span>}
@@ -32,17 +30,13 @@ const here = Astro.url.pathname.replace(/\/$/, '');
 <style>
   .nav {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: baseline;
     gap: var(--s-4);
     padding-block: var(--s-5);
   }
-  .nav--named { justify-content: space-between; }
-  /* Without the name, keep an invisible body-size line so the links sit at the same height on every page. */
-  .nav:not(.nav--named)::before { content: '\200b'; line-height: var(--lh-body); }
-  .nav__name { font-weight: var(--fw-medium); }
   ul { display: flex; flex-wrap: nowrap; white-space: nowrap; }
-  ul a { color: var(--ink); }
-  ul a:hover { color: var(--accent); }
+  a { color: var(--ink); }
+  a:hover { color: var(--accent); }
   [aria-current='page'] { text-decoration: underline; }
 </style>

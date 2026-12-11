@@ -35,7 +35,7 @@ export const jobs: Job[] = [
     city: 'Seattle, WA',
     roles: [
       { title: 'Software Engineer II', start: 'May 2023', end: 'Feb 2025', team: 'Employee Experience (EX) team' },
-      { title: 'Software Engineer I', start: 'Aug 2021', end: 'May 2023', team: 'Employee Experience (EX) team' },
+      { title: 'Software Engineer', start: 'Aug 2021', end: 'May 2023', team: 'Employee Experience (EX) team' },
     ],
   },
 ];

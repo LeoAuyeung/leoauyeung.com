@@ -9,7 +9,7 @@ import { photosReady } from '../data/flags';
 
 {photosReady ? (
   <Base title="Photos" description="Photography by Leo Au-Yeung, mostly around New York.">
-    <Nav showName />
+    <Nav />
     <main id="main" class="wrap wrap--wide grid-page">
       <h1 class="visually-hidden">Photos</h1>
       <PhotoGrid />
@@ -19,7 +19,7 @@ import { photosReady } from '../data/flags';
   </Base>
 ) : (
   <Base title="Photos" description="Photography by Leo Au-Yeung, coming soon." noindex>
-    <Nav showName />
+    <Nav />
     <main id="main" class="wrap wip">
       <h1 class="label">photos</h1>
       <p class="wip__line">Still developing — photos coming soon. <a href="/work">See my work →</a></p>
